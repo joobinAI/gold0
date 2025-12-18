@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  wallet    Float    @default(0)
+  gold      Float    @default(0)
+}
+
+model Coin {
+  id        String   @id @default(cuid())
+  symbol    String   @unique
+  name      String
+  prices    Price[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Price {
+  id        String   @id @default(cuid())
+  coinId    String
+  amount    Float
+  timestamp DateTime @default(now())
+  coin      Coin     @relation(fields: [coinId], references: [id])
+}
